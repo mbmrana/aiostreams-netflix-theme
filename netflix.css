@@ -1,8 +1,8 @@
 /*
   ============================================================
-  Netflix-style theme for AIOStreams  (original CSS, v1.2)
-  v1.2: top bar spacing/focus fixed; diagonal hero via gradients
-  only (v1.1 clip + tall hero hid the artwork on TV).
+  Netflix-style theme for AIOStreams  (original CSS, v1.3)
+  v1.3: conservative hero (no solid layers over artwork),
+  tighter top-bar links, settings/profile actions restored.
   ------------------------------------------------------------
   How to use:
     Settings -> Theme
@@ -119,13 +119,10 @@ body {
   background: var(--nf-bg);
 }
 
-/* Keep the ambient artwork wash from tinting the Netflix black */
-[data-ui='art-wash'] canvas {
-  display: none;
-}
-
+/* Ambient artwork wash stays see-through; a solid wash hid the
+   hero artwork on the TV app, so never paint over it. */
 [data-ui='art-wash'] {
-  background: var(--nf-bg);
+  background: transparent;
 }
 
 ::selection {
@@ -176,8 +173,6 @@ html {
   extra links Netflix keeps out of its bar.
 */
 [data-ui='top-tabs'] {
-  width: 100% !important;
-  justify-content: space-between !important;
   background: linear-gradient(
     180deg,
     rgb(0 0 0 / 0.8) 0%,
@@ -193,21 +188,18 @@ html {
 [data-ui='top-tabs-pages'] {
   display: flex !important;
   align-items: center;
-  justify-content: flex-start !important;
-  gap: clamp(1rem, 2.2vw, 2rem);
-  flex: 1 1 auto !important;
-  width: 100%;
+  justify-content: center !important;
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
   min-width: 0;
-  margin-inline-end: auto;
-  /* Clear the logo (and back button on desktop) at the left */
-  padding-inline-start: clamp(4.5rem, 7vw, 8rem);
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item'] {
   width: auto !important;
   height: auto !important;
-  min-width: 0;
+  min-width: 0 !important;
+  max-width: max-content;
   flex: 0 0 auto !important;
+  flex-basis: auto !important;
   padding: 0.55rem 0.15rem !important;
   text-align: left;
   background: transparent;
@@ -303,7 +295,7 @@ html {
 /* Search stays an icon, pushed to the right like Netflix */
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] {
   order: 99;
-  margin-inline-start: auto;
+  margin-inline-start: 0.25rem;
   padding: 0.55rem 0.6rem;
   font-size: 1.05rem;
 }
@@ -342,6 +334,19 @@ html {
 
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']:focus-visible {
   color: var(--nf-red);
+}
+
+/* Settings + profile at the right of the bar: never squeezed out */
+[data-ui='top-tabs-end'],
+[data-ui='top-tabs-actions'] {
+  display: flex !important;
+  flex-shrink: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+[data-ui='top-tabs-actions'] svg {
+  display: block;
 }
 
 /* Sidebar / rails / mobile bar */
@@ -425,7 +430,7 @@ html {
   which hid the artwork on the TV app in v1.1.
 */
 [data-ui='hero'] {
-  background: var(--nf-bg);
+  background: transparent;
   border-radius: 0;
   box-shadow: none;
 }
@@ -441,10 +446,10 @@ html {
 /* Slanted bottom fade: the diagonal edge above the rows */
 [data-ui='hero-shade'][data-name='bottom'] {
   background: linear-gradient(
-    172deg,
-    transparent 52%,
-    rgb(20 20 20 / 0.45) 76%,
-    var(--nf-bg) 97%
+    180deg,
+    transparent 45%,
+    rgb(20 20 20 / 0.6) 78%,
+    var(--nf-bg) 100%
   );
 }
 
@@ -452,10 +457,9 @@ html {
 [data-ui='hero-shade'][data-name='side'] {
   background: linear-gradient(
     77deg,
-    rgb(0 0 0 / 0.88) 0%,
-    rgb(0 0 0 / 0.5) 34%,
-    rgb(0 0 0 / 0.12) 55%,
-    transparent 70%
+    rgb(0 0 0 / 0.78) 0%,
+    rgb(0 0 0 / 0.38) 38%,
+    transparent 66%
   );
 }
 
@@ -1420,6 +1424,12 @@ html[data-tv] [data-ui='media-row-title'] {
 
 html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
   font-size: 1.05rem;
+}
+
+html[data-tv] [data-ui='hero-actions'] {
+  display: flex !important;
+  opacity: 1;
+  visibility: visible;
 }
 
 html[data-tv] [data-ui='focus-ring'] {
