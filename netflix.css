@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.4)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.5)
 
+ v2.5.5: formatter brackets are U+2329/U+232A; add Noto
+ Sans Symbols and fix Google Fonts family order (it must
+ be alphabetical or the whole import can fail).
  v2.5.4: import Noto symbol fonts for version text; the
  TV system fonts also lack the formatter angle bracket.
  v2.5.3: version name/description back on system fonts so
@@ -48,7 +51,7 @@
 ============================================================
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Symbols+2&family=Noto+Sans+Math&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Math&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap');
 
 /* ---------- 1. Palette ---------- */
 
@@ -1395,7 +1398,8 @@ html[data-tv] [data-ui='media-row'] {
    which cover them; the rest of the UI keeps Figtree. */
 [data-ui='version-name'],
 [data-ui='version-description'] {
-  font-family: "Noto Sans Symbols 2", "Noto Sans Math",
+  font-family: "Noto Sans Symbols", "Noto Sans Symbols 2",
+    "Noto Sans Math",
     Roboto, "Noto Sans", "Segoe UI", system-ui,
     sans-serif !important;
 }
