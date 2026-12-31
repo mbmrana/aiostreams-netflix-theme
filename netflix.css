@@ -1,6 +1,7 @@
 /*
   ============================================================
-  Netflix-style theme for AIOStreams  (original CSS, v1.0)
+  Netflix-style theme for AIOStreams  (original CSS, v1.1)
+  v1.1: Netflix text top bar (no icon row) + big diagonal hero.
   ------------------------------------------------------------
   How to use:
     Settings -> Theme
@@ -165,49 +166,164 @@ html {
 /* ------------------------------------------------------------
    3. Navigation: top tabs, sidebar, TV rail, mobile bar
    ------------------------------------------------------------ */
-/* Fade/Bar top bar: Netflix gradient, no glass pill */
-[data-ui='top-tabs'][data-style='fade'],
-[data-ui='top-tabs'][data-style='bar'] {
+/*
+  Netflix top bar, whatever style is picked in settings:
+  a full-width black gradient, plain text links on the left
+  (Home / Discover / Live TV / My List), search icon on the
+  right, no icon row, no pill, no circle behind the current page.
+  The remaining pages move into the profile menu, like the
+  extra links Netflix keeps out of its bar.
+*/
+[data-ui='top-tabs'] {
   background: linear-gradient(
     180deg,
-    rgb(0 0 0 / 0.85) 0%,
+    rgb(0 0 0 / 0.8) 0%,
     rgb(0 0 0 / 0.45) 55%,
     transparent 100%
   );
   border: none;
+  border-radius: 0;
   box-shadow: none;
   backdrop-filter: none;
 }
 
-/* Pill top bar: keep the shape, make it dark Netflix glass */
-[data-ui='top-tabs'][data-style='pill'] {
-  background: rgb(20 20 20 / 0.85);
-  border: 1px solid var(--nf-line);
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.8);
-  backdrop-filter: blur(16px) saturate(1.4);
+[data-ui='top-tabs-pages'] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-inline-end: auto;
 }
 
-[data-ui='nav-item'] {
+[data-ui='top-tabs'] [data-ui='nav-item'] {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 0.55rem 0.7rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   color: var(--nf-text-soft);
-  font-size: 0.875rem;
+  /* The app's own label is replaced by the Netflix wording below,
+     so the bar reads the same whether tab names are on or off. */
+  font-size: 0;
   font-weight: 400;
-  transition: color 0.25s ease, background-color 0.25s ease;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.25s ease;
 }
 
-[data-ui='nav-item']:hover {
+[data-ui='top-tabs'] [data-ui='nav-item'] svg {
+  display: none;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item']::after {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home'] {
+  order: 1;
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home']::after {
+  content: "Home";
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover'] {
+  order: 2;
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover']::after {
+  content: "Discover";
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='live'] {
+  order: 3;
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='live']::after {
+  content: "Live TV";
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites'] {
+  order: 4;
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites']::after {
+  content: "My List";
+}
+
+/* Labels for the overflow pages, shown only while you are on one */
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='calendar']::after {
+  content: "Calendar";
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='activity']::after {
+  content: "Activity";
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='playlists']::after {
+  content: "Playlists";
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='party']::after {
+  content: "Watch Party";
+}
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='downloads']::after {
+  content: "Downloads";
+}
+
+/* Overflow pages leave the bar (unless open) and live in the menu */
+[data-ui='top-tabs']
+  [data-ui='nav-item']:is(
+    [data-name='calendar'],
+    [data-name='activity'],
+    [data-name='playlists'],
+    [data-name='party'],
+    [data-name='downloads']
+  ):not([aria-current='page'], [aria-current='true']) {
+  display: none;
+}
+
+[data-ui='top-menu-page']:is(
+    [data-name='calendar'],
+    [data-name='activity'],
+    [data-name='playlists'],
+    [data-name='party'],
+    [data-name='downloads']
+  ) {
+  display: flex;
+}
+
+/* Search stays an icon, pushed to the right like Netflix */
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] {
+  order: 99;
+  margin-inline-start: auto;
+  padding: 0.55rem 0.6rem;
+  font-size: 1.05rem;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] svg {
+  display: block;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']::after {
+  content: none;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item']:hover {
+  background: transparent;
   color: var(--nf-text-muted);
 }
 
-[data-ui='nav-item'][aria-current]:not([aria-current='false']) {
+[data-ui='top-tabs']
+  [data-ui='nav-item'][aria-current]:not([aria-current='false']) {
+  background: transparent;
   color: #fff;
   font-weight: 700;
   cursor: default;
 }
 
-[data-ui='top-tabs'][data-style='pill']
-  [data-ui='nav-item'][aria-current]:not([aria-current='false']) {
-  background: rgb(255 255 255 / 0.14);
-  border-radius: 999px;
+[data-ui='top-tabs'] [data-ui='nav-item']:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 /* Sidebar / rails / mobile bar */
@@ -283,41 +399,65 @@ html {
 /* ------------------------------------------------------------
    4. Hero banner (home)
    ------------------------------------------------------------ */
+/*
+  Big diagonal Netflix billboard: a tall full-bleed hero whose
+  artwork is cut on a diagonal at the bottom and shaded with
+  Netflix's diagonal (77deg) gradient, so the title sits in the
+  dark diagonal panel on the left and the rows rise over the
+  slanted edge instead of meeting a straight horizontal cut.
+*/
 [data-ui='hero'] {
-  border-radius: var(--nf-hero-radius);
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.9);
+  background: var(--nf-bg);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  [data-ui='hero'] {
+    min-height: min(88vh, 56.25vw);
+  }
+
+  [data-ui='hero-content'] {
+    max-width: 44%;
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+  }
 }
 
 [data-ui='hero-backdrop'],
 [data-ui='backdrop-frame'],
-[data-ui='hero-art'] {
-  border-radius: var(--nf-hero-radius);
+[data-ui='hero-art'],
+[data-ui='hero-backdrops'] {
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5.5vw), 0 100%);
 }
 
 [data-ui='hero-shade'][data-name='bottom'] {
   background: linear-gradient(
     180deg,
-    transparent 45%,
-    rgb(20 20 20 / 0.65) 78%,
-    var(--nf-bg) 100%
+    transparent 42%,
+    rgb(20 20 20 / 0.55) 72%,
+    var(--nf-bg) 97%
   );
 }
 
 [data-ui='hero-shade'][data-name='side'] {
   background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.75) 0%,
-    rgb(0 0 0 / 0.35) 45%,
-    transparent 75%
+    77deg,
+    rgb(0 0 0 / 0.92) 0%,
+    rgb(0 0 0 / 0.62) 30%,
+    rgb(0 0 0 / 0.18) 52%,
+    transparent 68%
   );
 }
 
-[data-ui='hero-logo'],
-[data-ui='hero-title'] {
+[data-ui='hero-logo'] {
+  max-width: clamp(220px, 36vw, 600px);
   filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.8));
 }
 
 [data-ui='hero-title'] {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.8));
   font-weight: 800;
   letter-spacing: -0.02em;
   text-shadow: 2px 2px 6px rgb(0 0 0 / 0.55);
@@ -1267,6 +1407,10 @@ video::cue {
 /* TV: bigger focus, no hover-only effects */
 html[data-tv] [data-ui='media-row-title'] {
   font-size: 1.4rem;
+}
+
+html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
+  font-size: 1.05rem;
 }
 
 html[data-tv] [data-ui='focus-ring'] {
