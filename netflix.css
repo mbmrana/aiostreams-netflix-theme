@@ -1,77 +1,61 @@
 /*
-  ============================================================
-  Netflix-style theme for AIOStreams  (original CSS, v1.4)
-  v1.4: artwork wash removed entirely (no colour tint, no
-  black cover); settings gear icon restored in the top bar.
-  ------------------------------------------------------------
-  How to use:
-    Settings -> Theme
-      Accent     : #e50914
-      Background : #141414
-    Then paste this whole file into "Custom CSS",
-    press "Apply CSS", then press "Keep" within 15 seconds.
+============================================================
+ Netflix TV theme for AIOStreams (original CSS, v2.0)
 
-  Recommended app settings for the full look:
-    Settings -> Browsing -> Home -> Hero
-        : Rotates through featured titles
-    Settings -> Browsing -> Posters and grids
-        -> Preview the card you rest on : On
-        -> Under posters                : Nothing
-    Settings -> Browsing -> Episodes -> Episode layout : List
-    Settings -> Interface -> Navigation
-        -> On wide screens : Top tabs
-        -> Top bar         : Fade (or Bar)
-        -> Tab names       : Shown
+ Rebuilt from scratch after studying the official CSS
+ reference and the community HTPC Style theme's approach:
+  - TV, desktop and phone scoped separately
+  - the top bar's own measuring left intact
+  - hero shades unmasked, parallax animation stilled on TV
+  - artwork wash handled as canvas-off + tint
+  - whole-card rows, safe margins, no half-cut edges
+  - animations and backdrop blur off on TV (smoothness)
 
-  If anything ever looks broken, open the app once with ?safe
-  added to the address (e.g. https://example.com/web/?safe);
-  custom CSS stays off for that visit so you can fix/clear it.
+ How to use: Settings -> Theme
+   Accent: #e50914   Background: #141414
+   Add this file's address under
+   "CSS from the community or an address".
 
-  Everything is aimed at the stable data-ui selectors from the
-  official reference, so it should survive app updates.
-  No external fonts or images: light enough for a TV box.
-  ============================================================
+ Recommended app settings:
+   Browsing -> Home -> Hero: Rotates through featured titles
+   Browsing -> Posters and grids -> Preview the card you
+     rest on: On;  Under posters: Nothing
+   Browsing -> Episodes -> Episode layout: List
+   Interface -> Navigation -> On wide screens: Top tabs
+   Interface -> Navigation -> Top bar: Fade (or Bar)
+   Interface -> Navigation -> Tab names: Shown
+
+ If anything looks broken, open the app once with ?safe
+ added to the address; custom CSS stays off for that visit.
+============================================================
 */
 
-/* ------------------------------------------------------------
-   1. Tunables + palette
-   ------------------------------------------------------------ */
+/* ---------- 1. Palette ---------- */
+
 :root {
-  /* Netflix palette */
   --nf-red: #e50914;
   --nf-red-dark: #b00610;
   --nf-bg: #141414;
   --nf-black: #000;
   --nf-panel: #181818;
   --nf-surface: #232323;
-  --nf-surface-hover: #2b2b2b;
   --nf-text: #fff;
-  --nf-text-soft: #e5e5e5;
-  --nf-text-muted: #b3b3b3;
-  --nf-green: #46d369;            /* the Netflix "match" green */
-  --nf-line: rgb(255 255 255 / 0.12);
-  --nf-card-radius: 0.25rem;      /* Netflix tiles are barely rounded */
-  --nf-hero-radius: 0.75rem;
-  --nf-font: "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto,
-    system-ui, sans-serif;
+  --nf-soft: #e5e5e5;
+  --nf-muted: #b3b3b3;
+  --nf-green: #46d369;
+  --nf-line: rgb(255 255 255 / 0.14);
+  --nf-font: "Helvetica Neue", Helvetica, Arial, "Segoe UI",
+    Roboto, system-ui, sans-serif;
 
-  /* AIOStreams theme variables */
   --background: var(--nf-bg);
   --paper: var(--nf-panel);
   --foreground: var(--nf-text);
-  --muted: var(--nf-text-muted);
-  --muted-highlight: var(--nf-text-soft);
+  --muted: var(--nf-muted);
   --border: var(--nf-line);
   --ring: var(--nf-red);
-  --subtle: rgb(255 255 255 / 0.08);
-  --subtle-highlight: rgb(255 255 255 / 0.16);
   --brand: var(--nf-red);
   --radius: 0.25rem;
-  --radius-md: 0.375rem;
-  --red: var(--nf-red);
-  --green: var(--nf-green);
 
-  /* Accent shades (R G B triples) */
   --color-brand-50: 255 236 237;
   --color-brand-100: 255 210 212;
   --color-brand-200: 255 165 169;
@@ -84,7 +68,6 @@
   --color-brand-900: 74 4 8;
   --color-brand-950: 43 2 5;
 
-  /* Background shades (R G B triples) */
   --color-gray-50: 250 250 250;
   --color-gray-100: 229 229 229;
   --color-gray-200: 204 204 204;
@@ -98,9 +81,6 @@
   --color-gray-950: 10 10 10;
 }
 
-/* ------------------------------------------------------------
-   2. Base: type, page, scrollbars, selection
-   ------------------------------------------------------------ */
 body,
 button,
 input,
@@ -112,18 +92,22 @@ textarea {
 body {
   background: var(--nf-bg);
   color: var(--nf-text);
-  -webkit-font-smoothing: antialiased;
 }
 
 [data-ui='page-background'] {
   background: var(--nf-bg);
 }
 
-/* No ambient artwork wash at all: solid it hid the TV hero,
-   transparent it tinted the page edges with poster colours.
-   Removing the layer leaves clean Netflix black. */
+/* Artwork wash the documented way: no blurred canvas, just
+   the tint colour, darkened toward Netflix black. */
+[data-ui='art-wash'] canvas {
+  display: none !important;
+}
+
 [data-ui='art-wash'] {
-  display: none;
+  background:
+    linear-gradient(rgb(20 20 20 / 0.86), rgb(20 20 20 / 0.86)),
+    var(--art-tint, var(--nf-bg)) !important;
 }
 
 ::selection {
@@ -141,10 +125,6 @@ html {
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
 ::-webkit-scrollbar-thumb {
   background: #4d4d4d;
   border-radius: 999px;
@@ -155,106 +135,77 @@ html {
   background: var(--nf-red-dark);
 }
 
-[data-ui='page-title'],
-[data-ui='section-title'] {
-  color: var(--nf-text-soft);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
+/* ---------- 2. Top bar ----------
+   The app measures this bar and moves tabs that do not fit
+   into the profile menu, so its width and layout are left
+   alone. Only paint and labels change. */
 
-/* ------------------------------------------------------------
-   3. Navigation: top tabs, sidebar, TV rail, mobile bar
-   ------------------------------------------------------------ */
-/*
-  Netflix top bar, whatever style is picked in settings:
-  a full-width black gradient, plain text links on the left
-  (Home / Discover / Live TV / My List), search icon on the
-  right, no icon row, no pill, no circle behind the current page.
-  The remaining pages move into the profile menu, like the
-  extra links Netflix keeps out of its bar.
-*/
 [data-ui='top-tabs'] {
   background: linear-gradient(
     180deg,
-    rgb(0 0 0 / 0.8) 0%,
-    rgb(0 0 0 / 0.45) 55%,
+    rgb(0 0 0 / 0.85) 0%,
+    rgb(0 0 0 / 0.45) 60%,
     transparent 100%
-  );
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  backdrop-filter: none;
+  ) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-[data-ui='top-tabs-pages'] {
-  display: flex !important;
-  align-items: center;
-  justify-content: center !important;
-  gap: clamp(1.25rem, 2.4vw, 2.5rem);
-  min-width: 0;
+[data-ui='top-tabs-pages'],
+[data-ui='top-tabs-end'],
+[data-ui='top-tabs-actions'] {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
+[data-ui='top-tabs-divider'] {
+  display: none !important;
+}
+
+/* Text links, Netflix wording */
 [data-ui='top-tabs'] [data-ui='nav-item'] {
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  max-width: max-content;
-  flex: 0 0 auto !important;
-  flex-basis: auto !important;
-  padding: 0.55rem 0.15rem !important;
-  text-align: left;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  color: var(--nf-text-soft);
-  /* The app's own label is replaced by the Netflix wording below,
-     so the bar reads the same whether tab names are on or off. */
-  font-size: 0;
+  color: var(--nf-soft) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
   font-weight: 400;
-  line-height: 1;
   white-space: nowrap;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item'] svg {
-  display: none;
+  display: none !important;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item']::after {
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   line-height: 1;
 }
 
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home'] {
-  order: 1;
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home']::after {
-  content: "Home";
+html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
+  font-size: 1.1rem;
 }
 
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover'] {
-  order: 2;
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home']::after {
+  content: "Home";
 }
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover']::after {
   content: "Discover";
 }
-
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='live'] {
-  order: 3;
-}
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='live']::after {
   content: "Live TV";
-}
-
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites'] {
-  order: 4;
 }
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites']::after {
   content: "My List";
 }
-
-/* Labels for the overflow pages, shown only while you are on one */
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='calendar']::after {
   content: "Calendar";
 }
@@ -271,16 +222,15 @@ html {
   content: "Downloads";
 }
 
-/* Overflow pages leave the bar (unless open) and live in the menu */
-[data-ui='top-tabs']
-  [data-ui='nav-item']:is(
+/* Overflow pages live in the profile menu (documented way) */
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
     [data-name='calendar'],
     [data-name='activity'],
     [data-name='playlists'],
     [data-name='party'],
     [data-name='downloads']
   ):not([aria-current='page'], [aria-current='true']) {
-  display: none;
+  display: none !important;
 }
 
 [data-ui='top-menu-page']:is(
@@ -290,115 +240,86 @@ html {
     [data-name='party'],
     [data-name='downloads']
   ) {
-  display: flex;
+  display: flex !important;
 }
 
-/* Search stays an icon, pushed to the right like Netflix */
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] {
-  order: 99;
-  margin-inline-start: 0.25rem;
-  padding: 0.55rem 0.6rem;
-  font-size: 1.05rem;
+/* Search and settings stay icons; account keeps its picture */
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    [data-name='search'],
+    [data-name='settings'],
+    [data-name='account']
+  ) {
+  font-size: 1.15rem !important;
 }
 
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] svg {
-  display: block;
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    [data-name='search'],
+    [data-name='settings'],
+    [data-name='account']
+  ) svg {
+  display: block !important;
 }
 
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']::after {
-  content: none;
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    [data-name='search'],
+    [data-name='settings'],
+    [data-name='account']
+  )::after {
+  content: none !important;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item']:hover {
-  background: transparent;
-  color: var(--nf-text-muted);
+  color: var(--nf-muted) !important;
 }
 
 [data-ui='top-tabs']
   [data-ui='nav-item'][aria-current]:not([aria-current='false']) {
-  background: transparent;
-  color: #fff;
+  color: #fff !important;
   font-weight: 700;
-  cursor: default;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item']:focus-visible {
-  outline: none;
-  color: #fff;
+  outline: none !important;
+  color: #fff !important;
   font-weight: 700;
-}
-
-[data-ui='top-tabs'] [data-ui='nav-item']:is(:focus-visible, [aria-current]:not([aria-current='false']))::after {
-  padding-bottom: 0.3rem;
-  border-bottom: 3px solid var(--nf-red);
-}
-
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']:focus-visible {
-  color: var(--nf-red);
-}
-
-/* Settings stays a gear icon beside search/profile */
-[data-ui='top-tabs'] [data-ui='nav-item']:is(
-    [data-name='settings'],
-    [data-name='preferences']
-  ) {
-  order: 100;
-  padding: 0.55rem 0.6rem;
-  font-size: 1.05rem;
-}
-
-[data-ui='top-tabs']
-  [data-ui='nav-item']:is([data-name='settings'], [data-name='preferences'])
-  svg {
-  display: block;
 }
 
 [data-ui='top-tabs']
   [data-ui='nav-item']:is(
-    [data-name='settings'],
-    [data-name='preferences']
+    :focus-visible,
+    [aria-current]:not([aria-current='false'])
   )::after {
-  content: none;
+  padding-bottom: 0.3rem;
+  border-bottom: 3px solid var(--nf-red);
 }
 
-/* Settings + profile at the right of the bar: never squeezed out */
-[data-ui='top-tabs-end'],
-[data-ui='top-tabs-actions'] {
-  display: flex !important;
-  flex-shrink: 0;
-  opacity: 1;
-  visibility: visible;
+[data-ui='top-tabs']
+  [data-ui='nav-item']:is([data-name='search'], [data-name='settings']):focus-visible {
+  color: var(--nf-red) !important;
 }
 
-[data-ui='top-tabs-actions'] svg {
-  display: block;
+[data-ui='brand-logo'],
+[data-ui='sidebar-logo'] {
+  filter: drop-shadow(0 2px 10px rgb(229 9 20 / 0.35));
 }
 
 /* Sidebar / rails / mobile bar */
 [data-ui='sidebar'],
 [data-ui='tv-rail'],
 [data-ui='touch-rail'] {
-  background: var(--nf-black);
-  border-color: var(--nf-line);
+  background: var(--nf-black) !important;
+  border-color: var(--nf-line) !important;
 }
 
 [data-ui='mobile-nav'] {
-  background: rgb(0 0 0 / 0.95);
-  border-top: 1px solid var(--nf-line);
-  backdrop-filter: blur(12px);
+  background: rgb(0 0 0 / 0.96) !important;
+  border-top: 1px solid var(--nf-line) !important;
 }
 
 [data-ui='sidebar'] .UI-VerticalMenu__item,
 [data-ui='rail-item'],
 [data-ui='mobile-nav-item'] {
-  color: var(--nf-text-muted);
-  transition: color 0.25s ease;
-}
-
-[data-ui='sidebar'] .UI-VerticalMenu__item:hover,
-[data-ui='rail-item']:hover,
-[data-ui='mobile-nav-item']:hover {
-  color: #fff;
+  color: var(--nf-muted);
 }
 
 [data-ui='sidebar'] .UI-VerticalMenu__item[data-current='true'],
@@ -412,13 +333,7 @@ html {
   box-shadow: inset 0 3px 0 var(--nf-red);
 }
 
-/* Logo gets a soft red halo, artwork itself untouched */
-[data-ui='brand-logo'],
-[data-ui='sidebar-logo'] {
-  filter: drop-shadow(0 2px 10px rgb(229 9 20 / 0.35));
-}
-
-/* Menus that drop from the bar: Netflix black, hairline border */
+/* Menus */
 [data-ui='top-menu'],
 [data-ui='account-menu'],
 [data-ui='corner-menu'],
@@ -427,602 +342,392 @@ html {
 .UI-Popover__root,
 .UI-HoverCard__root,
 .UI-Tooltip__root {
-  background: rgb(0 0 0 / 0.92);
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 0.25rem;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.7);
-  color: var(--nf-text-soft);
+  background: rgb(0 0 0 / 0.94) !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 0.25rem !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.7) !important;
+  color: var(--nf-soft);
 }
 
 .UI-DropdownMenu__item:hover,
 .UI-ContextMenu__item:hover,
 [data-ui='top-menu-page']:hover,
 [data-ui='account-menu-page']:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.1) !important;
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* ------------------------------------------------------------
-   4. Hero banner (home)
-   ------------------------------------------------------------ */
-/*
-  Big diagonal Netflix billboard: full-bleed artwork shaded with
-  Netflix's diagonal (77deg) dark panel on the left, where the
-  title sits, and a slanted bottom fade into the rows.
-  Gradients only: no clip-path and no forced height, both of
-  which hid the artwork on the TV app in v1.1.
-*/
+/* ---------- 3. Hero ----------
+   Shades carry masks in the app; remove the mask and paint
+   the Netflix diagonal. Parallax animation stilled on TV. */
+
 [data-ui='hero'] {
   background: transparent;
   border-radius: 0;
   box-shadow: none;
 }
 
-[data-ui='hero-backdrop'],
-[data-ui='backdrop-frame'],
-[data-ui='hero-art'],
-[data-ui='hero-backdrops'] {
-  border-radius: 0;
-  clip-path: none;
+[data-ui='hero-art'] [data-ui='backdrop-frame'] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
-/* Slanted bottom fade: the diagonal edge above the rows */
-[data-ui='hero-shade'][data-name='bottom'] {
-  background: linear-gradient(
-    180deg,
-    transparent 45%,
-    rgb(20 20 20 / 0.6) 78%,
-    var(--nf-bg) 100%
-  );
+[data-ui='hero-shade'] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
-/* The big diagonal dark panel behind the title */
 [data-ui='hero-shade'][data-name='side'] {
   background: linear-gradient(
     77deg,
-    rgb(0 0 0 / 0.78) 0%,
-    rgb(0 0 0 / 0.38) 38%,
-    transparent 66%
-  );
+    rgb(0 0 0 / 0.92) 0%,
+    rgb(0 0 0 / 0.55) 38%,
+    rgb(0 0 0 / 0.12) 58%,
+    transparent 72%
+  ) !important;
+}
+
+[data-ui='hero-shade'][data-name='bottom'] {
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    rgb(20 20 20 / 0.55) 74%,
+    var(--nf-bg) 100%
+  ) !important;
+}
+
+html[data-tv] [data-ui='hero-backdrops'],
+html[data-tv] [data-ui='item-backdrop'] {
+  animation: none !important;
 }
 
 [data-ui='hero-logo'] {
-  max-width: clamp(220px, 36vw, 600px);
+  max-width: min(34vw, 560px) !important;
+  max-height: 7rem !important;
+  width: auto !important;
+  object-fit: contain;
   filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.8));
 }
 
 [data-ui='hero-title'] {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.8));
   font-weight: 800;
   letter-spacing: -0.02em;
   text-shadow: 2px 2px 6px rgb(0 0 0 / 0.55);
 }
 
 [data-ui='hero-overview'] {
-  color: var(--nf-text-soft);
+  color: var(--nf-soft);
   line-height: 1.45;
+  max-width: 36rem;
   text-shadow: 1px 1px 4px rgb(0 0 0 / 0.7);
-  max-width: 38rem;
 }
 
 [data-ui='hero-meta'] {
-  color: var(--nf-text-soft);
+  color: var(--nf-soft);
   font-weight: 500;
 }
 
-/* Ratings read as the Netflix green match score */
 [data-ui='score'] {
   color: var(--nf-green);
   font-weight: 600;
 }
 
-/* Play = white, More info = translucent grey, 4px corners */
-[data-ui='hero-action'],
-[data-ui='item-action'][data-name='play'],
-[data-ui='item-action'][data-name='restart'] {
-  border-radius: 0.25rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, opacity 0.2s ease,
-    transform 0.15s ease;
-}
-
-[data-ui='hero-action'][data-name='play'],
-[data-ui='item-action'][data-name='play'],
-[data-ui='item-action'][data-name='restart'] {
-  background: #fff;
-  color: #000;
-  border: none;
-}
-
-[data-ui='hero-action'][data-name='play']:hover,
-[data-ui='item-action'][data-name='play']:hover,
-[data-ui='item-action'][data-name='restart']:hover {
-  background: rgb(255 255 255 / 0.8);
-}
-
-[data-ui='hero-action'][data-name='info'] {
-  background: rgb(109 109 110 / 0.7);
-  color: #fff;
-  border: none;
-}
-
-[data-ui='hero-action'][data-name='info']:hover {
-  background: rgb(109 109 110 / 0.45);
-}
-
-[data-ui='hero-action']:active,
-[data-ui='item-action']:active {
-  transform: scale(0.97);
-}
-
 [data-ui='hero-dot'] {
-  background: rgb(255 255 255 / 0.35);
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  background: #808080;
 }
 
 [data-ui='hero-dot'][data-current] {
   background: var(--nf-red);
-  transform: scaleX(1.6);
 }
 
-/* ------------------------------------------------------------
-   5. Rows and cards
-   ------------------------------------------------------------ */
-[data-ui='media-row-title'] {
-  color: var(--nf-text-soft);
-  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+/* Play = white, More info = translucent grey */
+[data-ui='hero-action'],
+[data-ui='item-action'] {
+  border-radius: 0.25rem !important;
+  font-weight: 700;
+}
+
+[data-ui='hero-action'][data-name='play'],
+[data-ui='item-action']:is([data-name='play'], [data-name='restart']) {
+  background: #fff !important;
+  color: #000 !important;
+  border: none !important;
+}
+
+[data-ui='hero-action'][data-name='play']:hover,
+[data-ui='item-action']:is([data-name='play'], [data-name='restart']):hover {
+  background: rgb(255 255 255 / 0.75) !important;
+}
+
+[data-ui='hero-action'][data-name='info'] {
+  background: rgb(109 109 110 / 0.7) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+[data-ui='hero-action'][data-name='info']:hover {
+  background: rgb(109 109 110 / 0.4) !important;
+}
+
+[data-ui='hero-action']:focus-visible,
+[data-ui='item-action']:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+}
+
+/* ---------- 4. Rows and cards ----------
+   Whole cards only: sized to a whole number per row so no
+   half-card peeks in at the edge. */
+
+[data-ui='section-title'],
+[data-ui='media-row-title'],
+[data-ui='page-title'] {
+  color: var(--nf-soft);
   font-weight: 700;
   letter-spacing: -0.01em;
-  transition: color 0.25s ease;
 }
 
-[data-ui='media-row-title']:hover {
-  color: #fff;
+html[data-tv] [data-ui='home-rows'] {
+  --nf-posters: 8;
+  --nf-wide: 3;
 }
 
-/* Row arrows: appear on row hover/focus, Netflix style */
-[data-ui='media-row-nav'] {
-  background: rgb(20 20 20 / 0.55);
-  color: #fff;
-  opacity: 0;
-  transition: opacity 0.25s ease, background-color 0.25s ease;
+html[data-tv]
+  [data-ui='home-rows']
+  [data-ui='media-row'][data-shape='poster']
+  [data-ui='media-row-item'] {
+  flex: 0 0 calc((100% - 6px) / var(--nf-posters)) !important;
+  max-width: none !important;
 }
 
-[data-ui='media-row']:hover [data-ui='media-row-nav'],
-[data-ui='media-row']:focus-within [data-ui='media-row-nav'] {
-  opacity: 1;
-}
-
-[data-ui='media-row-nav']:hover {
-  background: rgb(20 20 20 / 0.85);
-}
-
-[data-ui='media-row-nav']:hover svg {
-  transform: scale(1.35);
-  transition: transform 0.2s ease;
+html[data-tv]
+  [data-ui='home-rows']
+  [data-ui='media-row'][data-shape='wide']
+  [data-ui='media-row-item'] {
+  flex: 0 0 calc((100% - 6px) / var(--nf-wide)) !important;
+  max-width: none !important;
 }
 
 [data-ui='poster-card-image'],
 [data-ui='wide-card-image'],
 [data-ui='episode-image'],
-[data-ui='person-card-image'],
-[data-ui='open-card-poster'] {
-  border-radius: var(--nf-card-radius);
-  background: var(--nf-surface);
-  box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.8);
-}
-
-[data-ui='artwork'] {
-  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
-}
-
-/* Hover/focus: gentle zoom inside the tile + lift glow */
-:is([data-ui='poster-card'], [data-ui='wide-card']):is(
-    :hover,
-    :focus-visible
-  )
-  [data-ui='artwork'],
-[data-ui='wide-card'] :focus-visible [data-ui='artwork'] {
-  transform: scale(1.06);
-  filter: brightness(1.08);
-}
-
-:is([data-ui='poster-card'], [data-ui='wide-card']):is(
-    :hover,
-    :focus-visible
-  )
-  :is([data-ui='poster-card-image'], [data-ui='wide-card-image']) {
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.25),
-    0 14px 34px -10px rgb(0 0 0 / 0.9),
-    0 0 24px -6px rgb(229 9 20 / 0.45);
-}
-
-/* Remote/keyboard focus: white ring with red outer edge */
-[data-ui='focus-ring'] {
-  border-color: #fff;
-  border-radius: var(--nf-card-radius);
-  box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 4px var(--nf-red),
-    0 16px 40px -10px rgb(0 0 0 / 0.95);
+[data-ui='person-card-image'] {
+  border-radius: 0.25rem !important;
 }
 
 [data-ui='poster-card-title'],
 [data-ui='wide-card-title'] {
-  color: var(--nf-text-soft);
+  color: var(--nf-soft);
   font-weight: 600;
 }
 
 [data-ui='poster-card-subtitle'],
 [data-ui='wide-card-subtitle'],
 [data-ui='wide-card-meta'] {
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
 }
 
-/* Watched artwork dims, like Netflix */
 :is([data-ui='poster-card'], [data-ui='wide-card'])[data-watched]
   [data-ui='artwork'] {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
-[data-ui='watched-badge'] {
-  background: rgb(0 0 0 / 0.75);
-  color: var(--nf-green);
-  border: 1px solid rgb(255 255 255 / 0.25);
-}
-
-/* Favourites carry a small red heart; unwatched counts hidden */
-[data-ui='poster-card'][data-favourite] [data-ui='poster-card-image']::after {
-  content: "♥";
-  position: absolute;
-  top: 0.45rem;
-  left: 0.55rem;
-  z-index: 2;
-  color: var(--nf-red);
-  font-size: 1.15rem;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
-}
-
-[data-ui='unwatched-count'] {
-  display: none;
-}
-
-/* Continue-watching progress: thin red line on a grey track */
 [data-ui='progress-bar'] {
-  height: 4px;
-  background: rgb(255 255 255 / 0.3);
-  border-radius: 999px;
-  overflow: hidden;
+  background: rgb(255 255 255 / 0.25) !important;
+  height: 4px !important;
 }
 
 [data-ui='progress-bar-fill'] {
-  background: var(--nf-red);
-  border-radius: 999px;
+  background: var(--nf-red) !important;
 }
 
-[data-ui='wide-card-play'] {
+[data-ui='focus-ring'] {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Desktop hover lift; TV stays still for smoothness */
+@media (hover: hover) {
+  [data-ui='poster-card']:hover [data-ui='artwork'],
+  [data-ui='wide-card']:hover [data-ui='artwork'] {
+    transform: scale(1.04);
+  }
+}
+
+html[data-tv] [data-ui='poster-card'] [data-ui='artwork'],
+html[data-tv] [data-ui='wide-card'] [data-ui='artwork'] {
+  transform: none !important;
+}
+
+html[data-tv] [data-ui='poster-card-animated'] {
+  display: none !important;
+}
+
+[data-ui='poster-card'][data-favourite] [data-ui='poster-card-image']::after {
+  content: "♥";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  color: var(--nf-red);
+  font-size: 1.25rem;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+}
+
+[data-ui='media-row-nav'] {
   color: #fff;
-  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.8));
-  transition: transform 0.2s ease;
+  background: rgb(20 20 20 / 0.5);
+  border-radius: 0.25rem;
 }
 
-[data-ui='wide-card']:hover [data-ui='wide-card-play'] {
-  transform: scale(1.15);
+[data-ui='media-row-nav']:hover {
+  background: rgb(20 20 20 / 0.85);
+  color: var(--nf-red);
 }
 
-/* ------------------------------------------------------------
-   6. Hover preview popup + opened card
-   ------------------------------------------------------------ */
-[data-ui='card-preview'],
-[data-ui='open-card'] {
-  background: var(--nf-panel);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 0.5rem;
-  box-shadow:
-    0 24px 60px rgb(0 0 0 / 0.85),
-    0 0 32px -10px rgb(229 9 20 / 0.35);
-  color: var(--nf-text-soft);
+/* Hover/focus preview popup, Netflix info panel */
+[data-ui='card-preview'] {
+  background: var(--nf-panel) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.75) !important;
+  outline: 1px solid rgb(255 255 255 / 0.12);
 }
 
 [data-ui='card-preview-title'] {
-  color: #fff;
   font-weight: 700;
-  letter-spacing: -0.01em;
 }
 
 [data-ui='card-preview-overview'] {
-  color: var(--nf-text-soft);
+  color: var(--nf-soft);
   line-height: 1.45;
 }
 
-[data-ui='card-preview-meta'],
-[data-ui='card-preview-genres'] {
-  color: var(--nf-text-muted);
-}
+/* ---------- 5. Title page ---------- */
 
-[data-ui='card-preview-logo'] {
-  filter: drop-shadow(0 3px 12px rgb(0 0 0 / 0.8));
-}
-
-/* ------------------------------------------------------------
-   7. Title page
-   ------------------------------------------------------------ */
-[data-ui='item-backdrop-shade'][data-name='bottom'] {
-  background: linear-gradient(
-    180deg,
-    transparent 40%,
-    rgb(20 20 20 / 0.7) 75%,
-    var(--nf-bg) 100%
-  );
+[data-ui='item-backdrop-shade'] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
 [data-ui='item-backdrop-shade'][data-name='side'] {
   background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.8) 0%,
-    rgb(0 0 0 / 0.4) 45%,
-    transparent 75%
-  );
+    77deg,
+    rgb(0 0 0 / 0.92) 0%,
+    rgb(0 0 0 / 0.55) 38%,
+    transparent 72%
+  ) !important;
 }
 
-[data-ui='item-logo'],
-[data-ui='item-title'] {
-  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.85));
+[data-ui='item-backdrop-shade'][data-name='bottom'] {
+  background: linear-gradient(
+    180deg,
+    transparent 42%,
+    rgb(20 20 20 / 0.55) 74%,
+    var(--nf-bg) 100%
+  ) !important;
+}
+
+[data-ui='item-logo'] {
+  max-width: min(34vw, 560px) !important;
+  max-height: 7rem !important;
+  width: auto !important;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.8));
 }
 
 [data-ui='item-title'] {
   font-weight: 800;
   letter-spacing: -0.02em;
-}
-
-[data-ui='item-tagline'] {
-  color: var(--nf-text-soft);
-  font-style: italic;
+  text-shadow: 2px 2px 6px rgb(0 0 0 / 0.55);
 }
 
 [data-ui='item-meta'],
 [data-ui='item-genres'],
 [data-ui='item-details'] {
-  color: var(--nf-text-muted);
+  color: var(--nf-soft);
 }
 
-[data-ui='item-genre']:hover,
-[data-ui='external-link']:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
+[data-ui='overview'],
 [data-ui='overview-text'] {
-  color: var(--nf-text-soft);
-  line-height: 1.55;
-}
-
-/* Round outline action buttons; red when active */
-[data-ui='item-action']:not([data-name='play']):not([data-name='restart']) {
-  background: rgb(42 42 42 / 0.6);
-  border: 2px solid rgb(255 255 255 / 0.5);
-  border-radius: 999px;
-  color: #fff;
-  transition: border-color 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-[data-ui='item-action']:not([data-name='play']):not(
-    [data-name='restart']
-  ):hover {
-  border-color: #fff;
-  background: rgb(42 42 42 / 0.9);
+  color: var(--nf-soft);
+  line-height: 1.5;
 }
 
 [data-ui='item-action'][data-active] {
-  border-color: var(--nf-red);
-  color: var(--nf-red);
+  color: var(--nf-red) !important;
 }
 
-[data-ui='item-quick-action'] {
-  color: var(--nf-text-muted);
-}
-
-[data-ui='item-quick-action'][data-active] {
-  color: #fff;
-}
-
-/* Seasons + episodes */
 [data-ui='season-pill'] {
-  background: var(--nf-surface);
-  color: var(--nf-text-soft);
-  border: 1px solid var(--nf-line);
-  border-radius: 0.25rem;
+  background: var(--nf-surface) !important;
+  color: var(--nf-soft) !important;
+  border: 1px solid rgb(255 255 255 / 0.25) !important;
+  border-radius: 0.25rem !important;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-[data-ui='season-pill']:hover {
-  background: var(--nf-surface-hover);
-  color: #fff;
 }
 
 [data-ui='season-pill'][data-selected] {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-[data-ui='season-indicator'] {
-  background: var(--nf-red);
-}
-
-[data-ui='season-name'] {
-  color: var(--nf-text-soft);
-  font-weight: 600;
+  background: #fff !important;
+  color: #000 !important;
 }
 
 [data-ui='episode-list-item'],
 [data-ui='episode-card'] {
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 0.25rem;
-  transition: background-color 0.2s ease;
 }
 
-[data-ui='episode-list-item']:hover,
-[data-ui='episode-card']:hover {
-  background: rgb(255 255 255 / 0.05);
-}
-
-[data-ui='episode-number'] {
-  color: var(--nf-text-muted);
-  font-weight: 500;
+[data-ui='episode-list-item']:is(:hover, :focus-visible),
+[data-ui='episode-card']:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.08) !important;
 }
 
 [data-ui='episode-title'] {
-  color: #fff;
+  color: var(--nf-soft);
   font-weight: 600;
 }
 
 [data-ui='episode-synopsis'],
 [data-ui='episode-meta'] {
-  color: var(--nf-text-muted);
-  line-height: 1.45;
+  color: var(--nf-muted);
 }
 
-:is([data-ui='episode-card'], [data-ui='episode-list-item'])[data-watched]
-  [data-ui='episode-image'] {
-  opacity: 0.55;
-}
-
-[data-ui='episode-play'] {
-  color: #fff;
-  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.8));
-}
-
-/* Cast & crew */
 [data-ui='person-card-name'] {
-  color: var(--nf-text-soft);
+  color: var(--nf-soft);
   font-weight: 600;
 }
 
 [data-ui='person-card-role'] {
-  color: var(--nf-text-muted);
+  color: var(--nf-muted);
 }
 
-[data-ui='person-card']:hover [data-ui='person-card-image'] {
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.3),
-    0 12px 28px -10px rgb(0 0 0 / 0.9);
-}
+/* ---------- 6. Version list ---------- */
 
-/* ------------------------------------------------------------
-   8. Discover, search, filters, chips
-   ------------------------------------------------------------ */
-[data-ui='pill-tab'],
-[data-ui='filter-chip'] {
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid var(--nf-line);
-  border-radius: 999px;
-  color: var(--nf-text-soft);
-  font-weight: 500;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-[data-ui='pill-tab']:hover,
-[data-ui='filter-chip']:hover {
-  background: rgb(255 255 255 / 0.16);
-  color: #fff;
-}
-
-[data-ui='pill-tab'][data-selected] {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
-  font-weight: 700;
-}
-
-[data-ui='discover-count'] {
-  background: rgb(255 255 255 / 0.08);
-  border-radius: 999px;
-  color: var(--nf-text-muted);
-}
-
-/* Netflix search box: black with a white frame */
-[data-ui='search-input'] {
-  background: rgb(0 0 0 / 0.85);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  border-radius: 0.25rem;
-  color: #fff;
-}
-
-[data-ui='search-input']:focus-within {
-  border-color: #fff;
-  box-shadow: 0 0 0 1px #fff;
-}
-
-[data-ui='search-suggestions'],
-[data-ui='grow-menu-surface'] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-radius: 0.375rem;
-  box-shadow: 0 20px 48px rgb(0 0 0 / 0.8);
-}
-
-[data-ui='search-suggestion']:hover,
-[data-ui='menu-option']:hover {
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
-}
-
-[data-ui='menu-option'][aria-current] {
-  color: #fff;
-  font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--nf-red);
-}
-
-/* ------------------------------------------------------------
-   9. Version list (streams)
-   ------------------------------------------------------------ */
-[data-ui='dialog'][data-name='versions'],
-.UI-Modal__content {
-  background: var(--nf-panel);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 0.75rem;
-  box-shadow: 0 32px 80px rgb(0 0 0 / 0.9);
-  color: var(--nf-text-soft);
-}
-
-.UI-Modal__overlay {
-  background: rgb(0 0 0 / 0.75);
-}
-
-.UI-Modal__title {
-  color: #fff;
-  font-weight: 700;
+[data-ui='dialog'][data-name='versions'] {
+  background: var(--nf-panel) !important;
+  border-radius: 0.375rem !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.8) !important;
 }
 
 [data-ui='version'] {
-  background: var(--nf-surface);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  background: var(--nf-surface) !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  border-radius: 0.25rem !important;
 }
 
-[data-ui='version']:hover,
-[data-ui='version']:focus-visible {
-  background: var(--nf-surface-hover);
-  border-color: rgb(255 255 255 / 0.28);
+[data-ui='version']:is(:hover, :focus-visible) {
+  background: #2b2b2b !important;
+  border-color: rgb(255 255 255 / 0.3) !important;
 }
 
-/* Cached = green edge, playing = red edge */
 [data-ui='version'][data-cached] {
-  box-shadow: inset 3px 0 0 var(--nf-green);
+  border-left: 3px solid var(--nf-green) !important;
 }
 
 [data-ui='version'][data-playing] {
-  border-color: rgb(229 9 20 / 0.6);
-  box-shadow: inset 3px 0 0 var(--nf-red);
+  border-left: 3px solid var(--nf-red) !important;
 }
 
 [data-ui='version-name'] {
@@ -1031,498 +736,202 @@ html {
 }
 
 [data-ui='version-description'] {
-  color: var(--nf-text-muted);
-}
-
-[data-ui='version-play-icon'] {
-  color: #fff;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-[data-ui='version']:hover [data-ui='version-play-icon'] {
-  color: var(--nf-red);
-  transform: scale(1.15);
-}
-
-[data-ui='version-badge'] {
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 0.1875rem;
-  color: var(--nf-text-soft);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  color: var(--nf-muted);
 }
 
 [data-ui='versions-quick-filter'] {
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid var(--nf-line);
-  border-radius: 999px;
-  color: var(--nf-text-soft);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-[data-ui='versions-quick-filter']:hover {
-  background: rgb(255 255 255 / 0.16);
-  color: #fff;
+  background: var(--nf-surface) !important;
+  color: var(--nf-soft) !important;
+  border-radius: 999px !important;
+  font-weight: 600;
 }
 
 [data-ui='versions-quick-filter'][aria-selected='true'] {
-  background: var(--nf-red);
-  border-color: var(--nf-red);
-  color: #fff;
-  font-weight: 700;
+  background: #fff !important;
+  color: #000 !important;
 }
 
 [data-ui='versions-quick-filter'][data-empty] {
-  opacity: 0.4;
+  display: none;
 }
 
-/* ------------------------------------------------------------
-   10. Player: minimal Netflix OSD
-   ------------------------------------------------------------ */
-[data-ui='player-top-bar'] {
-  background: linear-gradient(
-    180deg,
-    rgb(0 0 0 / 0.65) 0%,
-    transparent 100%
-  );
-}
-
-[data-ui='player-bottom-bar'] {
-  background: linear-gradient(
-    0deg,
-    rgb(0 0 0 / 0.75) 0%,
-    rgb(0 0 0 / 0.35) 55%,
-    transparent 100%
-  );
-}
-
-[data-ui='player-title'] {
-  color: #fff;
-  font-weight: 600;
-  text-align: center;
-  text-shadow: 0 2px 10px rgb(0 0 0 / 0.8);
-}
-
-[data-ui='player-title'] [data-name='detail'] {
-  color: var(--nf-text-muted);
-  font-weight: 400;
-}
-
-[data-ui='player-time'],
-[data-ui='player-clock'] {
-  color: var(--nf-text-soft);
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
-}
-
-/* Bare white icons, grow on hover/focus */
-[data-ui='player-button'],
-[data-ui='player-middle-button'],
-[data-ui='volume'] {
-  color: #fff;
-  background: transparent;
-  border: none;
-  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.75));
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-
-[data-ui='player-button']:hover,
-[data-ui='player-button']:focus-visible,
-[data-ui='player-middle-button']:hover,
-[data-ui='player-middle-button']:focus-visible {
-  transform: scale(1.18);
-}
-
-[data-ui='player-middle-button'][data-name='play'] {
-  transform: scale(1.25);
-}
-
-[data-ui='player-middle-button'][data-name='play']:hover {
-  transform: scale(1.4);
-}
-
-/* Red timeline, thicker while you scrub */
-[data-ui='seek-bar-track'] {
-  height: 4px;
-  background: rgb(255 255 255 / 0.3);
-  border-radius: 999px;
-  transition: height 0.15s ease;
-}
-
-[data-ui='seek-bar-buffered'] {
-  background: rgb(255 255 255 / 0.5);
-}
+/* ---------- 7. Player ---------- */
 
 [data-ui='seek-bar-progress'] {
-  background: var(--nf-red);
-  border-radius: 999px;
+  background: var(--nf-red) !important;
 }
 
-[data-ui='seek-bar']:hover [data-ui='seek-bar-track'],
-[data-ui='seek-bar']:focus-visible [data-ui='seek-bar-track'] {
-  height: 7px;
+[data-ui='seek-bar-track'] {
+  height: 5px !important;
+  background: rgb(255 255 255 / 0.3) !important;
+}
+
+[data-ui='seek-bar']:hover [data-ui='seek-bar-track'] {
+  height: 8px !important;
 }
 
 [data-ui='seek-bar-thumb'] {
-  background: var(--nf-red);
-  border: none;
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.35), 0 2px 10px rgb(0 0 0 / 0.7);
-  transition: transform 0.15s ease;
+  background: var(--nf-red) !important;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
 }
 
-[data-ui='seek-bar']:hover [data-ui='seek-bar-thumb'] {
-  transform: scale(1.3);
+[data-ui='player-button'],
+[data-ui='player-middle-button'] {
+  color: #fff !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-[data-ui='seek-bar-tooltip'],
-[data-ui='seek-bar-thumbnail'] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-radius: 0.375rem;
-  color: #fff;
-  box-shadow: 0 14px 36px rgb(0 0 0 / 0.85);
+[data-ui='player-button']:is(:hover, :focus-visible),
+[data-ui='player-middle-button']:is(:hover, :focus-visible) {
+  color: var(--nf-red) !important;
 }
 
-[data-ui='skip-segment'] {
-  background: rgb(0 0 0 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.6);
-  border-radius: 0.25rem;
-  color: #fff;
-  font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease;
+[data-ui='player-title'] [data-name='name'] {
+  font-weight: 700;
+  text-shadow: 1px 1px 4px rgb(0 0 0 / 0.7);
 }
 
-[data-ui='skip-segment']:hover,
-[data-ui='skip-segment']:focus-visible {
-  background: #fff;
-  color: #000;
+[data-ui='player-title'] [data-name='detail'],
+[data-ui='player-time'] {
+  color: var(--nf-soft);
 }
 
-/* Volume */
-[data-ui='volume-track'] {
-  background: rgb(255 255 255 / 0.3);
-}
-
-[data-ui='volume-level'] {
-  background: var(--nf-red);
-}
-
-[data-ui='volume-thumb'] {
-  background: var(--nf-red);
-  border: none;
-}
-
-/* Track menus: black sheet, chosen row bold with red edge */
 [data-ui='player-menu'] {
-  background: rgb(0 0 0 / 0.92);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 0.375rem;
-  box-shadow: 0 20px 48px rgb(0 0 0 / 0.85);
-}
-
-[data-ui='player-menu-item'] {
-  color: var(--nf-text-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-[data-ui='player-menu-item']:hover,
-[data-ui='player-menu-item']:focus-visible {
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+  background: rgb(0 0 0 / 0.94) !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 0.375rem !important;
 }
 
 [data-ui='player-menu-item'][data-selected] {
-  color: #fff;
+  color: var(--nf-red) !important;
   font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--nf-red);
-}
-
-/* Next episode / still watching */
-[data-ui='next-episode-card'],
-[data-ui='still-watching'] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-radius: 0.5rem;
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.85);
-  color: var(--nf-text-soft);
-}
-
-[data-ui='next-episode-action'][data-name='play'],
-[data-ui='still-watching-action'] {
-  background: #fff;
-  color: #000;
-  border: none;
-  border-radius: 0.25rem;
-  font-weight: 700;
-}
-
-[data-ui='next-episode-action'][data-name='play']:hover,
-[data-ui='still-watching-action']:hover {
-  background: rgb(255 255 255 / 0.8);
-}
-
-[data-ui='next-episode-countdown'] {
-  color: var(--nf-red);
-  font-weight: 700;
-}
-
-/* Loading cover + pause screen */
-[data-ui='player-cover'] {
-  background: var(--nf-black);
-}
-
-[data-ui='player-cover-logo'],
-[data-ui='player-cover-title'],
-[data-ui='pause-logo'],
-[data-ui='pause-title'] {
-  filter: drop-shadow(0 4px 22px rgb(229 9 20 / 0.35));
-}
-
-[data-ui='player-cover-bar'] {
-  background: var(--nf-red);
 }
 
 [data-ui='pause-screen'] {
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.85) 0%,
-    rgb(0 0 0 / 0.45) 55%,
-    rgb(0 0 0 / 0.25) 100%
-  );
+  background: rgb(0 0 0 / 0.55);
+}
+
+[data-ui='pause-title'] {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 [data-ui='pause-overview'] {
-  color: var(--nf-text-soft);
-  line-height: 1.55;
+  color: var(--nf-soft);
+  line-height: 1.5;
+  max-width: 36rem;
 }
 
-[data-ui='pause-episode'] {
-  color: var(--nf-text-muted);
+[data-ui='next-episode-card'],
+[data-ui='still-watching'] {
+  background: var(--nf-panel) !important;
+  border-radius: 0.375rem !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.75) !important;
 }
 
-/* Unboxed subtitles (browser only; apps use Settings -> Subtitles) */
+[data-ui='skip-segment'] {
+  background: rgb(0 0 0 / 0.7) !important;
+  color: #fff !important;
+  border: 1px solid rgb(255 255 255 / 0.6) !important;
+  border-radius: 0.25rem !important;
+  font-weight: 700;
+}
+
+[data-ui='skip-segment']:is(:hover, :focus-visible) {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Browser subtitles, unboxed. App-drawn subtitles are set
+   under Settings -> Subtitles instead. */
 video::cue {
   background: transparent;
   color: #fff;
   font-family: var(--nf-font);
   font-weight: 600;
-  text-shadow:
-    0 0 4px rgb(0 0 0 / 0.95),
-    0 2px 6px rgb(0 0 0 / 0.9),
-    2px 0 4px rgb(0 0 0 / 0.9),
-    -2px 0 4px rgb(0 0 0 / 0.9);
+  text-shadow: 2px 2px 4px rgb(0 0 0 / 0.9);
 }
 
-/* Mini player */
-[data-ui='mini-player'] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-radius: 0.5rem;
-  box-shadow: 0 20px 48px rgb(0 0 0 / 0.85);
+/* ---------- 8. Search, settings, misc ---------- */
+
+[data-ui='search-input'] {
+  background: rgb(0 0 0 / 0.75) !important;
+  border: 1px solid rgb(255 255 255 / 0.4) !important;
+  border-radius: 0.25rem !important;
+  color: #fff !important;
 }
 
-[data-ui='mini-player-progress'] {
-  background: rgb(255 255 255 / 0.3);
+[data-ui='search-suggestion'],
+[data-ui='search-history-item'] {
+  color: var(--nf-soft);
 }
 
-[data-ui='mini-player-progress-fill'] {
-  background: var(--nf-red);
-}
-
-/* ------------------------------------------------------------
-   11. Settings, forms, buttons, toasts, misc
-   ------------------------------------------------------------ */
-[data-ui='settings-card'],
-.UI-Card__root {
-  background: #1f1f1f;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 0.5rem;
-}
-
-[data-ui='settings-card-title'],
-[data-ui='settings-header'] {
+[data-ui='search-suggestion']:is(:hover, :focus-visible),
+[data-ui='search-history-item']:is(:hover, :focus-visible) {
   color: #fff;
-  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-[data-ui='settings-card-description'],
-[data-ui='settings-header-description'] {
-  color: var(--nf-text-muted);
+[data-ui='pill-tabs'] {
+  background: var(--nf-surface) !important;
+  border-radius: 999px !important;
 }
 
-[data-ui='settings-tab'] {
-  color: var(--nf-text-muted);
-  border-radius: 0.25rem;
-  transition: color 0.2s ease, background-color 0.2s ease;
+[data-ui='pill-tab'] {
+  color: var(--nf-soft) !important;
+  border-radius: 999px !important;
+  font-weight: 600;
 }
 
-[data-ui='settings-tab']:hover {
-  color: #fff;
-  background: rgb(255 255 255 / 0.06);
+[data-ui='pill-tab'][data-selected] {
+  background: #fff !important;
+  color: #000 !important;
 }
 
-[data-ui='theme-preset'] {
-  border-radius: 0.375rem;
-  border: 1px solid var(--nf-line);
+[data-ui='filter-chip'] {
+  background: var(--nf-surface) !important;
+  color: var(--nf-soft) !important;
+  border-radius: 999px !important;
 }
 
-.UI-Button__root {
-  border-radius: 0.25rem;
-  font-weight: 700;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
-}
-
-.UI-Input__root,
-.UI-Textarea__root,
-.UI-Select__root {
-  background: #2a2a2a;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  border-radius: 0.25rem;
-  color: #fff;
-}
-
-.UI-Input__root:focus-within,
-.UI-Textarea__root:focus-within,
-.UI-Select__root:focus-within {
-  border-color: var(--nf-red);
-  box-shadow: 0 0 0 1px var(--nf-red);
-}
-
-.UI-Badge__root {
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 0.1875rem;
-  color: var(--nf-text-soft);
-}
-
-.UI-Skeleton__root {
-  background: var(--nf-surface);
-  border-radius: var(--nf-card-radius);
+[data-ui='dialog'] {
+  background: var(--nf-panel) !important;
+  border-radius: 0.375rem !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
 }
 
 [data-sonner-toast] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-left: 3px solid var(--nf-red);
-  border-radius: 0.375rem;
-  color: var(--nf-text-soft);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.8);
+  background: var(--nf-panel) !important;
+  color: #fff !important;
+  border: 1px solid rgb(255 255 255 / 0.16) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.7) !important;
 }
 
-[data-ui='connection-note'],
-[data-ui='update-toast'] {
-  background: var(--nf-panel);
-  border: 1px solid var(--nf-line);
-  border-left: 3px solid var(--nf-red);
-  border-radius: 0.375rem;
-  color: var(--nf-text-soft);
+/* ---------- 9. TV smoothness ----------
+   No entrance animations, no backdrop blur on TV. */
+
+html[data-tv] [data-page],
+html[data-tv] [data-ui='media-row-item'] > div,
+html[data-tv] [data-ui='card-grid'] > div {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
-[data-ui='calendar-day'][data-today] {
-  box-shadow: inset 0 0 0 2px var(--nf-red);
-  border-radius: 0.375rem;
+html[data-tv] * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-[data-ui='channel-row'][data-active],
-[data-ui='guide-cell'][data-active] {
-  background: rgb(255 255 255 / 0.08);
-  box-shadow: inset 3px 0 0 var(--nf-red);
-}
-
-[data-ui='live-pill'] {
-  background: var(--nf-red);
-  color: #fff;
-  font-weight: 700;
-  border-radius: 0.1875rem;
-}
-
-/* ------------------------------------------------------------
-   12. TV, phone, reduced motion
-   ------------------------------------------------------------ */
-/* TV: bigger focus, no hover-only effects */
-html[data-tv] [data-ui='media-row-title'] {
-  font-size: 1.4rem;
-}
-
-html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
-  font-size: 1.05rem;
-}
-
-html[data-tv] [data-ui='hero-actions'] {
-  display: flex !important;
-  opacity: 1;
-  visibility: visible;
-}
-
-html[data-tv] [data-ui='focus-ring'] {
-  box-shadow:
-    0 0 0 3px #fff,
-    0 0 0 6px var(--nf-red),
-    0 20px 48px -10px rgb(0 0 0 / 0.95);
-}
-
-html[data-tv] [data-ui='media-row-nav'] {
-  opacity: 1;
-}
-
-html[data-tv] [data-ui='seek-bar-track'] {
-  height: 6px;
-}
-
-html[data-tv] [data-ui='player-button'] {
-  font-size: 1.15em;
-}
-
-/* Phone */
-@media (max-width: 640px) {
-  :root {
-    --nf-hero-radius: 0.5rem;
-  }
-
-  [data-ui='hero-overview'] {
-    max-width: 100%;
-  }
-
-  [data-ui='media-row-title'] {
-    font-size: 1.05rem;
-  }
-
-  [data-ui='media-row-nav'] {
-    opacity: 1;
-  }
-}
-
-/* Respect reduced-motion settings */
 @media (prefers-reduced-motion: reduce) {
-  [data-ui='artwork'],
-  [data-ui='nav-item'],
-  [data-ui='player-button'],
-  [data-ui='hero-dot'],
-  [data-ui='seek-bar-thumb'],
-  [data-ui='version-play-icon'] {
-    transition: none;
-  }
-
-  :is([data-ui='poster-card'], [data-ui='wide-card']):hover
-    [data-ui='artwork'] {
-    transform: none;
+  [data-ui='poster-card'] [data-ui='artwork'],
+  [data-ui='wide-card'] [data-ui='artwork'] {
+    transform: none !important;
+    transition: none !important;
   }
 }
-
-/*
-  Optional: lighter variant for a slow TV box.
-  Remove the comment markers around the block below to drop
-  blur and the heaviest shadows.
-
-html[data-tv] [data-ui='top-tabs'][data-style='pill'],
-html[data-tv] [data-ui='mobile-nav'] {
-  backdrop-filter: none;
-}
-html[data-tv] :is([data-ui='poster-card'], [data-ui='wide-card']):hover
-  :is([data-ui='poster-card-image'], [data-ui='wide-card-image']) {
-  box-shadow: 0 0 0 2px #fff;
-}
-*/
