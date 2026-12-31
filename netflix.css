@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.0)
+ Netflix TV theme for AIOStreams (original CSS, v2.1)
 
+ v2.1: mock order in the top bar (Home, Discover, Live TV,
+ My List, search), tighter link spacing, hero truly
+ full-bleed with safe content margins.
  Rebuilt from scratch after studying the official CSS
  reference and the community HTPC Style theme's approach:
   - TV, desktop and phone scoped separately
@@ -177,6 +180,7 @@ html {
   box-shadow: none !important;
   font-size: 0 !important;
   font-weight: 400;
+  padding-inline: 0.85rem !important;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
@@ -220,6 +224,16 @@ html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
 }
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='downloads']::after {
   content: "Downloads";
+}
+
+/* Mock order, whatever order the app lists pages in */
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home'] { order: 1; }
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover'] { order: 2; }
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='live'] { order: 3; }
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites'] { order: 4; }
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search'] {
+  order: 5;
+  margin-inline-start: auto;
 }
 
 /* Overflow pages live in the profile menu (documented way) */
@@ -367,6 +381,14 @@ html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
   background: transparent;
   border-radius: 0;
   box-shadow: none;
+  /* Truly full-bleed: break out of the page padding so no
+     black strip frames the artwork on the left. */
+  width: 100vw;
+  margin-inline-start: calc(50% - 50vw);
+}
+
+[data-ui='hero-content'] {
+  padding-inline: 4vw !important;
 }
 
 [data-ui='hero-art'] [data-ui='backdrop-frame'] {
