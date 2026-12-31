@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.4)
+ Netflix TV theme for AIOStreams (original CSS, v2.4.1)
 
+ v2.4.1: version badges readable again (dark chips made
+ black badge artwork invisible; invert it).
  v2.4: title, version list and player polish after live
  screenshots (v2.3 was research only). Icon tab bar and
  hero margins unchanged from v2.2.
@@ -1057,4 +1059,15 @@ html[data-tv] * {
 
 [data-ui='player-cover-bar'] {
   background: var(--nf-red) !important;
+}
+
+/* Badge artwork is black-on-transparent; invert on dark chips */
+[data-ui='version-badge'] *,
+[data-ui='wide-card-badge'] * {
+  color: var(--nf-soft) !important;
+}
+
+[data-ui='version-badge'] img,
+[data-ui='wide-card-badge'] img {
+  filter: invert(1);
 }
