@@ -1,10 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.1)
+ Netflix TV theme for AIOStreams (original CSS, v2.2)
 
- v2.1: mock order in the top bar (Home, Discover, Live TV,
- My List, search), tighter link spacing, hero truly
- full-bleed with safe content margins.
+ v2.2: icons in the tab bar instead of names (user's
+ preference); hero pushed fully to the left edge.
  Rebuilt from scratch after studying the official CSS
  reference and the community HTPC Style theme's approach:
   - TV, desktop and phone scoped separately
@@ -171,7 +170,7 @@ html {
   display: none !important;
 }
 
-/* Text links, Netflix wording */
+/* Icon tabs, no names (user's preference) */
 [data-ui='top-tabs'] [data-ui='nav-item'] {
   color: var(--nf-soft) !important;
   background: transparent !important;
@@ -180,51 +179,26 @@ html {
   box-shadow: none !important;
   font-size: 0 !important;
   font-weight: 400;
-  padding-inline: 0.85rem !important;
+  padding-inline: 1.1rem !important;
   white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item'] svg {
-  display: none !important;
+  display: block !important;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item'] svg {
+  width: 1.7rem;
+  height: 1.7rem;
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item']::after {
-  font-size: 0.95rem;
-  line-height: 1;
+  content: none !important;
 }
 
-html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
-  font-size: 1.1rem;
-}
-
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='home']::after {
-  content: "Home";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='discover']::after {
-  content: "Discover";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='live']::after {
-  content: "Live TV";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='favourites']::after {
-  content: "My List";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='calendar']::after {
-  content: "Calendar";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='activity']::after {
-  content: "Activity";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='playlists']::after {
-  content: "Playlists";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='party']::after {
-  content: "Watch Party";
-}
-[data-ui='top-tabs'] [data-ui='nav-item'][data-name='downloads']::after {
-  content: "Downloads";
-}
 
 /* Mock order, whatever order the app lists pages in */
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='home'] { order: 1; }
@@ -302,9 +276,8 @@ html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
   [data-ui='nav-item']:is(
     :focus-visible,
     [aria-current]:not([aria-current='false'])
-  )::after {
-  padding-bottom: 0.3rem;
-  border-bottom: 3px solid var(--nf-red);
+  ) {
+  box-shadow: inset 0 -3px 0 var(--nf-red) !important;
 }
 
 [data-ui='top-tabs']
@@ -383,12 +356,12 @@ html[data-tv] [data-ui='top-tabs'] [data-ui='nav-item']::after {
   box-shadow: none;
   /* Truly full-bleed: break out of the page padding so no
      black strip frames the artwork on the left. */
-  width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  width: calc(100vw + 6vw);
+  margin-inline-start: calc(50% - 50vw - 3vw);
 }
 
 [data-ui='hero-content'] {
-  padding-inline: 4vw !important;
+  padding-inline: 7vw !important;
 }
 
 [data-ui='hero-art'] [data-ui='backdrop-frame'] {
