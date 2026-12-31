@@ -1,7 +1,8 @@
 /*
   ============================================================
-  Netflix-style theme for AIOStreams  (original CSS, v1.1)
-  v1.1: Netflix text top bar (no icon row) + big diagonal hero.
+  Netflix-style theme for AIOStreams  (original CSS, v1.2)
+  v1.2: top bar spacing/focus fixed; diagonal hero via gradients
+  only (v1.1 clip + tall hero hid the artwork on TV).
   ------------------------------------------------------------
   How to use:
     Settings -> Theme
@@ -175,6 +176,8 @@ html {
   extra links Netflix keeps out of its bar.
 */
 [data-ui='top-tabs'] {
+  width: 100% !important;
+  justify-content: space-between !important;
   background: linear-gradient(
     180deg,
     rgb(0 0 0 / 0.8) 0%,
@@ -188,20 +191,25 @@ html {
 }
 
 [data-ui='top-tabs-pages'] {
-  display: flex;
+  display: flex !important;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.25rem;
-  flex: 1 1 auto;
+  justify-content: flex-start !important;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  flex: 1 1 auto !important;
+  width: 100%;
   min-width: 0;
   margin-inline-end: auto;
+  /* Clear the logo (and back button on desktop) at the left */
+  padding-inline-start: clamp(4.5rem, 7vw, 8rem);
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item'] {
-  width: auto;
+  width: auto !important;
+  height: auto !important;
   min-width: 0;
-  flex: 0 0 auto;
-  padding: 0.55rem 0.7rem;
+  flex: 0 0 auto !important;
+  padding: 0.55rem 0.15rem !important;
+  text-align: left;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -322,8 +330,18 @@ html {
 }
 
 [data-ui='top-tabs'] [data-ui='nav-item']:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item']:is(:focus-visible, [aria-current]:not([aria-current='false']))::after {
+  padding-bottom: 0.3rem;
+  border-bottom: 3px solid var(--nf-red);
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']:focus-visible {
+  color: var(--nf-red);
 }
 
 /* Sidebar / rails / mobile bar */
@@ -400,11 +418,11 @@ html {
    4. Hero banner (home)
    ------------------------------------------------------------ */
 /*
-  Big diagonal Netflix billboard: a tall full-bleed hero whose
-  artwork is cut on a diagonal at the bottom and shaded with
-  Netflix's diagonal (77deg) gradient, so the title sits in the
-  dark diagonal panel on the left and the rows rise over the
-  slanted edge instead of meeting a straight horizontal cut.
+  Big diagonal Netflix billboard: full-bleed artwork shaded with
+  Netflix's diagonal (77deg) dark panel on the left, where the
+  title sits, and a slanted bottom fade into the rows.
+  Gradients only: no clip-path and no forced height, both of
+  which hid the artwork on the TV app in v1.1.
 */
 [data-ui='hero'] {
   background: var(--nf-bg);
@@ -412,41 +430,32 @@ html {
   box-shadow: none;
 }
 
-@media (min-width: 1024px) {
-  [data-ui='hero'] {
-    min-height: min(88vh, 56.25vw);
-  }
-
-  [data-ui='hero-content'] {
-    max-width: 44%;
-    padding-bottom: clamp(4rem, 10vh, 7rem);
-  }
-}
-
 [data-ui='hero-backdrop'],
 [data-ui='backdrop-frame'],
 [data-ui='hero-art'],
 [data-ui='hero-backdrops'] {
   border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5.5vw), 0 100%);
+  clip-path: none;
 }
 
+/* Slanted bottom fade: the diagonal edge above the rows */
 [data-ui='hero-shade'][data-name='bottom'] {
   background: linear-gradient(
-    180deg,
-    transparent 42%,
-    rgb(20 20 20 / 0.55) 72%,
+    172deg,
+    transparent 52%,
+    rgb(20 20 20 / 0.45) 76%,
     var(--nf-bg) 97%
   );
 }
 
+/* The big diagonal dark panel behind the title */
 [data-ui='hero-shade'][data-name='side'] {
   background: linear-gradient(
     77deg,
-    rgb(0 0 0 / 0.92) 0%,
-    rgb(0 0 0 / 0.62) 30%,
-    rgb(0 0 0 / 0.18) 52%,
-    transparent 68%
+    rgb(0 0 0 / 0.88) 0%,
+    rgb(0 0 0 / 0.5) 34%,
+    rgb(0 0 0 / 0.12) 55%,
+    transparent 70%
   );
 }
 
