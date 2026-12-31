@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.1)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.2)
 
+ v2.5.2: Netflix-style font trial (Figtree, closest free
+ match to Netflix Sans; revert to v2.5.1 snapshot if the
+ TV feels slower or it does not suit).
  v2.5.1: TV rows fit their titles (smaller wide/poster
  cards on TV so card titles are not cut at the bottom).
  v2.5: home/rows and other-pages polish (whole cards on
@@ -40,6 +43,8 @@
 ============================================================
 */
 
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
 /* ---------- 1. Palette ---------- */
 
 :root {
@@ -54,8 +59,8 @@
   --nf-muted: #b3b3b3;
   --nf-green: #46d369;
   --nf-line: rgb(255 255 255 / 0.14);
-  --nf-font: "Helvetica Neue", Helvetica, Arial, "Segoe UI",
-    Roboto, system-ui, sans-serif;
+  --nf-font: "Figtree", "Helvetica Neue", Helvetica, Arial,
+    "Segoe UI", Roboto, system-ui, sans-serif;
 
   --background: var(--nf-bg);
   --paper: var(--nf-panel);
