@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.1)
 
+ v2.5.1: TV rows fit their titles (smaller wide/poster
+ cards on TV so card titles are not cut at the bottom).
  v2.5: home/rows and other-pages polish (whole cards on
  desktop too, badges, preview, Discover/Search/Live TV/
  Calendar/Downloads in theme).
@@ -1337,4 +1339,41 @@ html[data-tv] [data-ui='wide-card']:focus-visible [data-ui='artwork'] {
   border: 1px solid rgb(255 255 255 / 0.14) !important;
   border-radius: 0.375rem !important;
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.8) !important;
+}
+
+/* ---------- 12. v2.5.1 TV row fit ----------
+   On TV the rows under the banner have fixed height; 3 wide /
+   8 poster cards were too tall and their titles were cut off
+   at the bottom. Smaller cards leave room for the title. */
+html[data-tv] [data-ui='home-rows'],
+html[data-tv] [data-ui='hero-rows'] {
+  --nf-posters: 9;
+  --nf-wide: 4;
+}
+
+html[data-tv] [data-ui='media-row'][data-shape='poster'] [data-ui='media-row-item'] {
+  flex: 0 0 calc((100% - 6px) / var(--nf-posters)) !important;
+  max-width: none !important;
+}
+
+html[data-tv] [data-ui='media-row'][data-shape='wide'] [data-ui='media-row-item'] {
+  flex: 0 0 calc((100% - 6px) / var(--nf-wide)) !important;
+  max-width: none !important;
+}
+
+html[data-tv] [data-ui='poster-card-title'],
+html[data-tv] [data-ui='wide-card-title'] {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+html[data-tv] [data-ui='poster-card-subtitle'],
+html[data-tv] [data-ui='wide-card-subtitle'],
+html[data-tv] [data-ui='wide-card-meta'] {
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+html[data-tv] [data-ui='media-row'] {
+  padding-bottom: 0.5rem;
 }
