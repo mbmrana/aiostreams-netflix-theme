@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.2)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.3)
 
+ v2.5.3: version name/description back on system fonts so
+ formatter symbols (angle brackets etc.) render on TV;
+ Figtree lacks those glyphs and showed tofu boxes.
  v2.5.2: Netflix-style font trial (Figtree, closest free
  match to Netflix Sans; revert to v2.5.1 snapshot if the
  TV feels slower or it does not suit).
@@ -1381,4 +1384,15 @@ html[data-tv] [data-ui='wide-card-meta'] {
 
 html[data-tv] [data-ui='media-row'] {
   padding-bottom: 0.5rem;
+}
+
+/* ---------- 13. v2.5.3 formatter glyphs ----------
+   Figtree has no glyphs for some formatter symbols
+   (e.g. the angle brackets around Web-dl), and the TV
+   showed tofu boxes. Version text uses system fonts,
+   which cover them; the rest of the UI keeps Figtree. */
+[data-ui='version-name'],
+[data-ui='version-description'] {
+  font-family: Roboto, "Noto Sans", "Segoe UI", system-ui,
+    sans-serif !important;
 }
