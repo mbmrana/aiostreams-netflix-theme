@@ -1,8 +1,8 @@
 /*
   ============================================================
-  Netflix-style theme for AIOStreams  (original CSS, v1.3)
-  v1.3: conservative hero (no solid layers over artwork),
-  tighter top-bar links, settings/profile actions restored.
+  Netflix-style theme for AIOStreams  (original CSS, v1.4)
+  v1.4: artwork wash removed entirely (no colour tint, no
+  black cover); settings gear icon restored in the top bar.
   ------------------------------------------------------------
   How to use:
     Settings -> Theme
@@ -119,10 +119,11 @@ body {
   background: var(--nf-bg);
 }
 
-/* Ambient artwork wash stays see-through; a solid wash hid the
-   hero artwork on the TV app, so never paint over it. */
+/* No ambient artwork wash at all: solid it hid the TV hero,
+   transparent it tinted the page edges with poster colours.
+   Removing the layer leaves clean Netflix black. */
 [data-ui='art-wash'] {
-  background: transparent;
+  display: none;
 }
 
 ::selection {
@@ -334,6 +335,30 @@ html {
 
 [data-ui='top-tabs'] [data-ui='nav-item'][data-name='search']:focus-visible {
   color: var(--nf-red);
+}
+
+/* Settings stays a gear icon beside search/profile */
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    [data-name='settings'],
+    [data-name='preferences']
+  ) {
+  order: 100;
+  padding: 0.55rem 0.6rem;
+  font-size: 1.05rem;
+}
+
+[data-ui='top-tabs']
+  [data-ui='nav-item']:is([data-name='settings'], [data-name='preferences'])
+  svg {
+  display: block;
+}
+
+[data-ui='top-tabs']
+  [data-ui='nav-item']:is(
+    [data-name='settings'],
+    [data-name='preferences']
+  )::after {
+  content: none;
 }
 
 /* Settings + profile at the right of the bar: never squeezed out */
