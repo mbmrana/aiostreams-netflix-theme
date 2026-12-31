@@ -1,9 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.2)
+ Netflix TV theme for AIOStreams (original CSS, v2.4)
 
- v2.2: icons in the tab bar instead of names (user's
- preference); hero pushed fully to the left edge.
+ v2.4: title, version list and player polish after live
+ screenshots (v2.3 was research only). Icon tab bar and
+ hero margins unchanged from v2.2.
  Rebuilt from scratch after studying the official CSS
  reference and the community HTPC Style theme's approach:
   - TV, desktop and phone scoped separately
@@ -929,4 +930,131 @@ html[data-tv] * {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- 10. v2.4 polish: title, versions, player ---------- */
+
+/* Title actions: Resume stays white; restart and icon actions
+   become quiet dark circles, Netflix-style. */
+[data-ui='item-action'][data-name='restart'] {
+  background: rgb(42 42 42 / 0.85) !important;
+  color: #fff !important;
+  border: 2px solid rgb(255 255 255 / 0.45) !important;
+  border-radius: 999px !important;
+}
+
+[data-ui='item-action']:not([data-name='play'], [data-name='trailer']) {
+  border-radius: 999px !important;
+}
+
+[data-ui='item-action']:not([data-name='play']):is(:hover, :focus-visible) {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+[data-ui='item-genre'] {
+  background: rgb(0 0 0 / 0.45) !important;
+  border: 1px solid rgb(255 255 255 / 0.3) !important;
+  border-radius: 999px !important;
+  color: var(--nf-soft) !important;
+}
+
+[data-ui='person-card-image'] {
+  border-radius: 0.5rem !important;
+}
+
+/* Version list: deeper cards, calmer badges, best-first ring */
+[data-ui='dialog'][data-name='versions'] {
+  max-width: 72rem;
+}
+
+[data-ui='versions-banner'] {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.55),
+    rgb(0 0 0 / 0.88)
+  ) !important;
+}
+
+[data-ui='version'] {
+  background: #181818 !important;
+  border-color: rgb(255 255 255 / 0.12) !important;
+}
+
+[data-ui='version']:nth-child(1 of [data-ui='version']) {
+  box-shadow: 0 0 0 1px var(--nf-red) !important;
+}
+
+[data-ui='version'][data-cached] {
+  box-shadow: inset 3px 0 0 var(--nf-green) !important;
+}
+
+[data-ui='version-name'] {
+  font-size: 1.05rem;
+}
+
+[data-ui='version-description'] {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+[data-ui='version-badge'] {
+  background: #2a2a2a !important;
+  color: var(--nf-soft) !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 0.25rem !important;
+  height: 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+[data-ui='versions-filter'] {
+  background: #101010 !important;
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+  color: #fff !important;
+}
+
+[data-ui='versions-list'] {
+  scrollbar-width: thin;
+  scrollbar-color: #4d4d4d transparent;
+}
+
+[data-ui='versions-list']::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-ui='versions-list']::-webkit-scrollbar-thumb {
+  background: #4d4d4d;
+  border-radius: 999px;
+}
+
+[data-ui='versions-list']::-webkit-scrollbar-thumb:hover {
+  background: var(--nf-red-dark);
+}
+
+/* Player details */
+[data-ui='player-title'] {
+  text-shadow: 2px 2px 8px rgb(0 0 0 / 0.8);
+  font-weight: 700;
+}
+
+[data-ui='player-clock'],
+[data-ui='player-time'] {
+  color: var(--nf-soft) !important;
+  text-shadow: 1px 1px 4px rgb(0 0 0 / 0.8);
+}
+
+[data-ui='seek-bar-thumbnail'] {
+  border: 2px solid rgb(255 255 255 / 0.7) !important;
+  border-radius: 0.25rem !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.7) !important;
+}
+
+[data-ui='seek-bar-segment'] {
+  background: rgb(255 255 255 / 0.85) !important;
+}
+
+[data-ui='player-cover-bar'] {
+  background: var(--nf-red) !important;
 }
