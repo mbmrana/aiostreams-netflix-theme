@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.4.1)
+ Netflix TV theme for AIOStreams (original CSS, v2.5)
 
+ v2.5: home/rows and other-pages polish (whole cards on
+ desktop too, badges, preview, Discover/Search/Live TV/
+ Calendar/Downloads in theme).
  v2.4.1: version badges readable again (dark chips made
  black badge artwork invisible; invert it).
  v2.4: title, version list and player polish after live
@@ -1070,4 +1073,268 @@ html[data-tv] * {
 [data-ui='version-badge'] img,
 [data-ui='wide-card-badge'] img {
   filter: invert(1);
+}
+
+/* ---------- 11. v2.5 home, rows and other pages ---------- */
+
+/* Top bar steps back while browsing rows */
+[data-ui='top-tabs'] {
+  transition: opacity 0.3s ease;
+}
+
+html[data-in-rows] [data-ui='top-tabs']:not(:focus-within) {
+  opacity: 0.35;
+}
+
+/* Whole cards on desktop too, not just TV */
+@media (min-width: 900px) {
+  html:not([data-tv]) [data-ui='media-row'] {
+    --nf-posters: 6;
+    --nf-wide: 3;
+  }
+}
+
+@media (min-width: 1400px) {
+  html:not([data-tv]) [data-ui='media-row'] {
+    --nf-posters: 8;
+    --nf-wide: 4;
+  }
+}
+
+@media (min-width: 1900px) {
+  html:not([data-tv]) [data-ui='media-row'] {
+    --nf-posters: 10;
+    --nf-wide: 5;
+  }
+}
+
+@media (min-width: 900px) {
+  html:not([data-tv])
+    [data-ui='media-row'][data-shape='poster']
+    [data-ui='media-row-item'] {
+    flex: 0 0 calc((100% - 6px) / var(--nf-posters)) !important;
+    max-width: none !important;
+  }
+
+  html:not([data-tv])
+    [data-ui='media-row'][data-shape='wide']
+    [data-ui='media-row-item'] {
+    flex: 0 0 calc((100% - 6px) / var(--nf-wide)) !important;
+    max-width: none !important;
+  }
+}
+
+/* Row titles: Netflix weight, no Shows/Movies suffix */
+[data-ui='media-row-title'],
+[data-ui='section-title'] {
+  font-size: 1.25rem;
+}
+
+[data-ui='media-row'][data-row^='view:']
+  [data-ui='media-row-title']
+  a
+  > span {
+  display: none;
+}
+
+[data-ui='media-row-nav'] {
+  background: rgb(20 20 20 / 0.8) !important;
+  color: #fff !important;
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+}
+
+[data-ui='media-row-nav']:is(:hover, :focus-visible) {
+  background: var(--nf-red) !important;
+  border-color: var(--nf-red) !important;
+}
+
+/* Card badges and states */
+[data-ui='unwatched-count'] {
+  background: var(--nf-red) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+[data-ui='watched-badge'] {
+  background: rgb(0 0 0 / 0.75) !important;
+  color: #fff !important;
+}
+
+[data-ui='wide-card-badge'] {
+  background: rgb(0 0 0 / 0.75) !important;
+  color: var(--nf-soft) !important;
+  border-radius: 0.25rem !important;
+}
+
+[data-ui='poster-card'][data-favourite] [data-ui='poster-card-image']::after {
+  content: "\2665";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  color: var(--nf-red);
+  font-size: 1.25rem;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+/* Gentle focus lift on TV (transform only) */
+html[data-tv] [data-ui='poster-card']:focus-visible [data-ui='artwork'],
+html[data-tv] [data-ui='wide-card']:focus-visible [data-ui='artwork'] {
+  transform: scale(1.03);
+}
+
+/* Card preview, Netflix popup */
+[data-ui='card-preview'] {
+  background: #181818 !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.85) !important;
+  color: var(--nf-soft);
+}
+
+[data-ui='card-preview-title'] {
+  color: #fff;
+  font-weight: 800;
+}
+
+[data-ui='card-preview-genres'],
+[data-ui='card-preview-overview'] {
+  color: var(--nf-muted);
+}
+
+/* Discover / filter bars */
+[data-ui='pill-tab'],
+[data-ui='filter-chip'],
+[data-ui='bar-button'],
+[data-ui='sort-picker'] {
+  background: var(--nf-surface) !important;
+  color: var(--nf-soft) !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+
+[data-ui='pill-tab'][data-selected],
+[data-ui='filter-chip']:is(:hover, :focus-visible),
+[data-ui='bar-button']:is(:hover, :focus-visible) {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+[data-ui='grow-menu-surface'],
+[data-ui='grow-menu'] {
+  background: rgb(0 0 0 / 0.95) !important;
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.7) !important;
+}
+
+[data-ui='menu-option'] {
+  color: var(--nf-soft);
+}
+
+[data-ui='menu-option']:is(:hover, :focus-visible),
+[data-ui='menu-option'][aria-current] {
+  background: rgb(255 255 255 / 0.1) !important;
+  color: #fff;
+}
+
+/* Search */
+[data-ui='search-input'] {
+  background: #101010 !important;
+  border: 1px solid rgb(255 255 255 / 0.35) !important;
+  border-radius: 0.25rem !important;
+  color: #fff !important;
+}
+
+[data-ui='search-input']:focus-within {
+  border-color: #fff !important;
+}
+
+[data-ui='search-suggestion'],
+[data-ui='search-history-item'] {
+  color: var(--nf-soft);
+  border-radius: 0.25rem;
+}
+
+[data-ui='search-suggestion']:is(:hover, :focus-visible),
+[data-ui='search-history-item']:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.08) !important;
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--nf-red);
+}
+
+/* Live TV guide */
+[data-ui='guide-now'] {
+  background: var(--nf-red) !important;
+}
+
+[data-ui='guide-now-time'],
+[data-ui='live-pill'] {
+  background: var(--nf-red) !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+[data-ui='guide-cell'] {
+  background: #181818 !important;
+  border-color: rgb(255 255 255 / 0.1) !important;
+  color: var(--nf-soft);
+}
+
+[data-ui='guide-cell'][data-airing] {
+  background: #242424 !important;
+  color: #fff;
+}
+
+[data-ui='guide-cell'][data-active],
+[data-ui='channel-row'][data-active] {
+  box-shadow: inset 0 0 0 2px #fff !important;
+  color: #fff;
+}
+
+[data-ui='channel-row'][data-playing] {
+  box-shadow: inset 3px 0 0 var(--nf-red) !important;
+}
+
+/* Calendar, activity, downloads */
+[data-ui='calendar-day'][data-today] {
+  box-shadow: inset 0 0 0 2px var(--nf-red) !important;
+}
+
+[data-ui='calendar-entry'][data-watched] {
+  opacity: 0.5;
+}
+
+[data-ui='history-tile'],
+[data-ui='download'],
+[data-ui='downloads-show'] {
+  background: #181818 !important;
+  border: 1px solid rgb(255 255 255 / 0.1) !important;
+  border-radius: 0.25rem !important;
+}
+
+[data-ui='download'][data-state='failed'] [data-ui='download-status'] {
+  color: var(--nf-red) !important;
+}
+
+[data-ui='download'][data-state='done'] [data-ui='download-status'] {
+  color: var(--nf-green) !important;
+}
+
+/* Notes, toasts, dialogs */
+[data-ui='connection-note'],
+[data-ui='update-toast'] {
+  background: rgb(0 0 0 / 0.94) !important;
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+  border-radius: 0.375rem !important;
+  color: var(--nf-soft) !important;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.7) !important;
+}
+
+[data-ui='dialog'] {
+  background: var(--nf-panel) !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.8) !important;
 }
