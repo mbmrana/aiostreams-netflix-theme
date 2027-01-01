@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.6)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.7)
 
+ v2.5.7: TV card preview panel contained (it covered
+ half the Discover grid as a black box).
  v2.5.6: TV Search/Discover poster rows uniform again
  (card-count variables were only defined on home rows,
  so other TV rows sized posters by content).
@@ -1415,4 +1417,21 @@ html[data-tv] [data-ui='media-row'] {
 html[data-tv] [data-ui='media-row'] {
   --nf-posters: 9;
   --nf-wide: 4;
+}
+
+/* ---------- 15. v2.5.7 TV card preview contained ----------
+   On TV the rest-on-card preview ballooned over the Discover
+   grid as a big black panel. Cap its size and make its
+   artwork fill the panel properly. */
+html[data-tv] [data-ui='card-preview'] {
+  width: min(26rem, 42vw) !important;
+  max-width: min(26rem, 42vw) !important;
+  max-height: 72vh !important;
+  overflow: hidden !important;
+}
+
+html[data-tv] [data-ui='card-preview'] img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover;
 }
