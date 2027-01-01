@@ -1,7 +1,10 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.5)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.6)
 
+ v2.5.6: TV Search/Discover poster rows uniform again
+ (card-count variables were only defined on home rows,
+ so other TV rows sized posters by content).
  v2.5.5: formatter brackets are U+2329/U+232A; add Noto
  Sans Symbols and fix Google Fonts family order (it must
  be alphabetical or the whole import can fail).
@@ -1402,4 +1405,14 @@ html[data-tv] [data-ui='media-row'] {
     "Noto Sans Math",
     Roboto, "Noto Sans", "Segoe UI", system-ui,
     sans-serif !important;
+}
+
+/* ---------- 14. v2.5.6 TV rows everywhere ----------
+   The TV card-count variables lived only on home/hero rows,
+   so Search and Discover rows on TV had no count and posters
+   sized by content (huge and tiny side by side). Define the
+   counts on every TV media row. */
+html[data-tv] [data-ui='media-row'] {
+  --nf-posters: 9;
+  --nf-wide: 4;
 }
