@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.6.1)
+ Netflix TV theme for AIOStreams (original CSS, v2.6.2)
 
+ v2.6.2: one pill only - focused tab pill, current page
+ just a bright icon (two pills looked both selected).
  v2.6.1: top tabs focus/current = white pill, black icon
  (like the Get Alerts button); red underline removed.
  v2.6 Cinematic+: hero vignette + red keyline glow, red
@@ -1513,4 +1515,21 @@ html[data-tv] [data-ui='media-row']:focus-within
     [aria-current]:not([aria-current='false'])
   ):not([data-name='account']) svg {
   color: #000 !important;
+}
+
+/* ---------- 19. v2.6.2 one pill only ----------
+   The pill means "where the remote is". Current page
+   without focus is only a brighter icon. */
+[data-ui='top-tabs'] [data-ui='nav-item'][aria-current]:not(
+    [aria-current='false']
+  ):not(:focus-visible):not([data-name='account']) {
+  background: transparent !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item'][aria-current]:not(
+    [aria-current='false']
+  ):not(:focus-visible):not([data-name='account']) svg {
+  color: #fff !important;
 }
