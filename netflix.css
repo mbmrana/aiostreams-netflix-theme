@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.6)
+ Netflix TV theme for AIOStreams (original CSS, v2.6.1)
 
+ v2.6.1: top tabs focus/current = white pill, black icon
+ (like the Get Alerts button); red underline removed.
  v2.6 Cinematic+: hero vignette + red keyline glow, red
  tick on row titles, focus spotlight (neighbours dim on
  TV), glowing Continue Watching progress. Paint only;
@@ -1491,4 +1493,24 @@ html[data-tv] [data-ui='media-row']:focus-within
 /* Continue Watching progress glows */
 [data-ui='progress-bar-fill'] {
   box-shadow: 0 0 0.6rem rgb(229 9 20 / 0.9) !important;
+}
+
+/* ---------- 18. v2.6.1 tab pill focus ----------
+   Current/focused tab is a white pill with a black icon,
+   like the app's Get Alerts button. No underline. */
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    :focus-visible,
+    [aria-current]:not([aria-current='false'])
+  ):not([data-name='account']) {
+  background: #fff !important;
+  color: #000 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+[data-ui='top-tabs'] [data-ui='nav-item']:is(
+    :focus-visible,
+    [aria-current]:not([aria-current='false'])
+  ):not([data-name='account']) svg {
+  color: #000 !important;
 }
