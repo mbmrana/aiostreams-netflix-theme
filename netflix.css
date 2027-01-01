@@ -1,7 +1,11 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.8)
+ Netflix TV theme for AIOStreams (original CSS, v2.6)
 
+ v2.6 Cinematic+: hero vignette + red keyline glow, red
+ tick on row titles, focus spotlight (neighbours dim on
+ TV), glowing Continue Watching progress. Paint only;
+ margins, sizes and layout untouched from v2.5.8.
  v2.5.8: TV card preview panel off (trailer runs in the
  poster; the panel only covered the grid in black).
  v2.5.7: TV card preview panel contained (it covered
@@ -1444,4 +1448,47 @@ html[data-tv] [data-ui='card-preview'] img {
    Desktop keeps the Netflix-style preview popup. */
 html[data-tv] [data-ui='card-preview'] {
   display: none !important;
+}
+
+/* ---------- 17. v2.6 Cinematic+ (paint only) ---------- */
+
+/* Hero: soft vignette + faint red keyline where artwork
+   meets the rows. Overlay never blocks the remote. */
+[data-ui='hero'] {
+  box-shadow:
+    inset 0 -3rem 4rem -2rem rgb(0 0 0 / 0.85),
+    inset 0 -1px 0 rgb(229 9 20 / 0.45),
+    0 1.5rem 3rem -1.5rem rgb(229 9 20 / 0.25) !important;
+}
+
+/* Row titles get the Netflix red tick */
+[data-ui='media-row-title']::before,
+[data-ui='section-title']::before {
+  content: "";
+  display: inline-block;
+  width: 0.28rem;
+  height: 0.95em;
+  margin-inline-end: 0.55rem;
+  border-radius: 999px;
+  background: var(--nf-red);
+  vertical-align: -0.08em;
+}
+
+/* Focus spotlight: focused card lifts with a deep shadow,
+   neighbours in the same row dim back on TV */
+html[data-tv] [data-ui='poster-card']:focus-visible [data-ui='artwork'],
+html[data-tv] [data-ui='wide-card']:focus-visible [data-ui='artwork'] {
+  box-shadow:
+    0 1.25rem 2.5rem rgb(0 0 0 / 0.8),
+    0 0 0 1px rgb(255 255 255 / 0.25) !important;
+}
+
+html[data-tv] [data-ui='media-row']:focus-within
+  [data-ui='media-row-item']:not(:focus-within) {
+  opacity: 0.55;
+}
+
+/* Continue Watching progress glows */
+[data-ui='progress-bar-fill'] {
+  box-shadow: 0 0 0.6rem rgb(229 9 20 / 0.9) !important;
 }
