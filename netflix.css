@@ -1,7 +1,9 @@
 /*
 ============================================================
- Netflix TV theme for AIOStreams (original CSS, v2.5.7)
+ Netflix TV theme for AIOStreams (original CSS, v2.5.8)
 
+ v2.5.8: TV card preview panel off (trailer runs in the
+ poster; the panel only covered the grid in black).
  v2.5.7: TV card preview panel contained (it covered
  half the Discover grid as a black box).
  v2.5.6: TV Search/Discover poster rows uniform again
@@ -1434,4 +1436,12 @@ html[data-tv] [data-ui='card-preview'] img {
   width: 100% !important;
   height: auto !important;
   object-fit: cover;
+}
+
+/* ---------- 16. v2.5.8 TV preview panel off ----------
+   The trailer plays inside the poster on TV; the separate
+   preview panel only covered the grid as a black box.
+   Desktop keeps the Netflix-style preview popup. */
+html[data-tv] [data-ui='card-preview'] {
+  display: none !important;
 }
